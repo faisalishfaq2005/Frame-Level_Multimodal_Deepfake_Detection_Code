@@ -1,0 +1,36 @@
+merged missing: 0
+
+Videos by type: {'both': 57, 'audio-only': 52, 'visual-only': 41}
+fake period length s: mean 0.690 median 0.699 min 0.200
+video dur: mean 8.91; frame gap mean 0.149 s; segment span mean 1.49 s
+
+[1] Segment AUC (fake -> low entropy): 0.855
+    video-cluster bootstrap 95% CI: [0.828, 0.882]
+[2] Within-video paired (n=150 videos with both): real 1.944 vs fake 1.605, fake lower in 141/150, Wilcoxon p=8.94e-25
+    within-video AUC per video (fraction videos where all fake segs < all real segs etc.)
+    mean within-video AUC: 0.889 (n=150)
+
+[3] Dose-response among fake segs: Spearman rho(n_fake, entropy)=-0.094 p=1.5e-01
+       mean    std  count
+bin                      
+0     1.944  0.207    658
+1-2   1.630  0.293     82
+3-4   1.595  0.243     82
+5-10  1.573  0.264     78
+
+[4] Per manipulation type (fake segs vs real segs from same type videos):
+  audio-only   nReal=225 nFake= 87  ent real 1.934 fake 1.651  AUC 0.816 | A2V-diag AUC 0.655 | seg acc fake 78.9
+  both         nReal=241 nFake=101  ent real 1.925 fake 1.559  AUC 0.880 | A2V-diag AUC 0.756 | seg acc fake 88.7
+  visual-only  nReal=192 nFake= 54  ent real 1.980 fake 1.593  AUC 0.865 | A2V-diag AUC 0.651 | seg acc fake 85.7
+  real-seg entropy by type: {'audio-only': 1.934000015258789, 'both': 1.9249999523162842, 'visual-only': 1.9800000190734863}
+
+[5] Segment index distribution of fake segs: {0: 36, 1: 49, 2: 41, 3: 53, 4: 43, 5: 20}
+    AUC within each segment index: {0: np.float64(0.803), 1: np.float64(0.88), 2: np.float64(0.846), 3: np.float64(0.86), 4: np.float64(0.9), 5: np.float64(0.809)}
+
+[6] Fake segs: entropy for well-detected (acc>=90) 1.598 vs poorly (acc<70) 1.578; Spearman(acc, ent)=-0.107
+    real segs: entropy acc==100 1.958 vs acc<100 1.716 (n=37)
+    max entropy ln10 = 2.303
+    v2a_ent AUC 0.855
+    a2v_ent AUC 0.589
+    v2a_diag AUC 0.621
+    a2v_diag AUC 0.696

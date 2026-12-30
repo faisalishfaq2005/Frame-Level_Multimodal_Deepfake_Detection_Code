@@ -1,0 +1,8 @@
+shift_same_video: n=432 genuine segments with genuine audio of another segment
+  same audio, different face   distance 0.171 [0.163, 0.178]   correlation of audio-frame weights 0.948 [0.936, 0.958]
+  same face, different audio   distance 0.447 [0.430, 0.464]   correlation of audio-frame weights 0.001 [-0.051, 0.050]
+  unrelated segment            distance 0.463 [0.452, 0.474]   correlation of audio-frame weights -0.040 [-0.069, -0.009]
+swap_other_video: n=490 genuine segments with genuine audio of another segment
+  same audio, different face   distance 0.217 [0.205, 0.230]   correlation of audio-frame weights 0.834 [0.800, 0.867]
+  same face, different audio   distance 0.447 [0.435, 0.461]   correlation of audio-frame weights 0.023 [-0.005, 0.050]
+  unrelated segment            distance 0.458 [0.447, 0.469]   correlation of audio-frame weights -0.011 [-0.038, 0.018]

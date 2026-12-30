@@ -1,0 +1,68 @@
+Segments: 900  videos: 150  frames: 9000  fake frames: 896
+
+[0/1] Frame-level detection (threshold 0.5)   <- 'main' must match evaluation_results.txt
+  main           accuracy=0.947  precision_fake=0.729  recall_fake=0.742  f1_fake=0.736  specificity=0.970  f1_macro=0.853  roc_auc=0.962  ap=0.776  segment_auc=0.957  segment_ap=0.901
+  notransformer  accuracy=0.933  precision_fake=0.703  recall_fake=0.569  f1_fake=0.629  specificity=0.973  f1_macro=0.796  roc_auc=0.931  ap=0.688  segment_auc=0.941  segment_ap=0.898
+  onetoone       accuracy=0.962  precision_fake=0.866  recall_fake=0.729  f1_fake=0.792  specificity=0.988  f1_macro=0.885  roc_auc=0.967  ap=0.869  segment_auc=0.969  segment_ap=0.949
+  main frame AP 95% CI (video bootstrap): [0.720, 0.828]
+  without minus with cross-attention, AP: +0.093  95% CI [+0.053, +0.136]
+  without minus with cross-attention, F1: +0.056  95% CI [+0.021, +0.091]
+
+[2] Temporal localization on the 150 test videos (AP@IoU; AR@k averaged over IoU 0.5:0.95)
+  oracle_60_frames  AP@0.5=0.984  AP@0.75=0.801  AP@0.95=0.029  AR@1=0.668  AR@5=0.757  AR@10=0.757  AR@20=0.757
+  main              AP@0.5=0.336  AP@0.75=0.141  AP@0.95=0.005  AR@1=0.201  AR@5=0.460  AR@10=0.492  AR@20=0.494
+  notransformer     AP@0.5=0.174  AP@0.75=0.063  AP@0.95=0.002  AR@1=0.103  AR@5=0.298  AR@10=0.380  AR@20=0.380
+  onetoone          AP@0.5=0.451  AP@0.75=0.237  AP@0.95=0.009  AR@1=0.263  AR@5=0.471  AR@10=0.488  AR@20=0.488
+  (oracle = best achievable when only 60 frames per video are seen; report it as the ceiling)
+
+[3] Fusion, frame level (5-fold CV grouped by video, logistic regression)
+  model score only         AUC=0.959  AP=0.764
+  entropy only             AUC=0.821  AP=0.298
+  model score + entropy    AUC=0.959  AP=0.762
+  one-to-one score only    AUC=0.963  AP=0.859
+  one-to-one score + entropy AUC=0.964  AP=0.860
+  delta AP (score+entropy minus score) 95% CI (video bootstrap): [-0.006, +0.002]
+
+[3b] Fusion, segment level ('does this segment contain a fake?')
+  max model score              AUC=0.948  AP=0.876
+  entropy only                 AUC=0.854  AP=0.663
+  max model score + entropy    AUC=0.952  AP=0.884
+
+[4] Is the entropy gap LEARNED? (V->A entropy, real vs fake segments)
+  main             H_real=1.944  H_fake=1.600  AUC=0.855  (ln10 = 2.303 is perfectly uniform)
+  random_full_s0   H_real=2.302  H_fake=2.302  AUC=0.614  (ln10 = 2.303 is perfectly uniform)
+  random_full_s1   H_real=2.303  H_fake=2.303  AUC=0.533  (ln10 = 2.303 is perfectly uniform)
+  random_full_s2   H_real=2.302  H_fake=2.302  AUC=0.613  (ln10 = 2.303 is perfectly uniform)
+  random_xattn_s0  H_real=2.298  H_fake=2.298  AUC=0.601  (ln10 = 2.303 is perfectly uniform)
+  random_xattn_s1  H_real=2.300  H_fake=2.298  AUC=0.764  (ln10 = 2.303 is perfectly uniform)
+  random_xattn_s2  H_real=2.301  H_fake=2.299  AUC=0.773  (ln10 = 2.303 is perfectly uniform)
+
+[5] Per-head attention (trained model)
+  v2a head 0: H real 1.669 fake 1.442 AUC 0.704 | diag real 0.099 fake 0.120
+  v2a head 1: H real 1.214 fake 0.397 AUC 0.873 | diag real 0.101 fake 0.102
+  v2a head 2: H real 1.772 fake 1.377 AUC 0.760 | diag real 0.100 fake 0.117
+  v2a head 3: H real 1.061 fake 0.592 AUC 0.743 | diag real 0.101 fake 0.086
+  a2v head 0: H real 1.217 fake 1.131 AUC 0.574 | diag real 0.101 fake 0.125
+  a2v head 1: H real 1.436 fake 1.193 AUC 0.710 | diag real 0.101 fake 0.123
+  a2v head 2: H real 0.524 fake 0.499 AUC 0.503 | diag real 0.102 fake 0.126
+  a2v head 3: H real 0.903 fake 0.710 AUC 0.629 | diag real 0.101 fake 0.110
+
+[6] Breaking audio-visual consistency on REAL segments (paired, same video frames)
+  reference: genuine real segs H=1.944; genuine FAKE segs H=1.600
+  shuffle_within    n=658  H 1.944 -> 1.944 (Wilcoxon p=6.4e-01)  diag 0.100 -> 0.101  frames flagged fake 1.6% -> 1.6%
+                    one-to-one model: frames flagged fake 0.5% -> 0.5%
+  shift_same_video  n=432  H 1.938 -> 1.942 (Wilcoxon p=7.8e-01)  diag 0.100 -> 0.101  frames flagged fake 1.6% -> 1.9%
+                    one-to-one model: frames flagged fake 0.6% -> 0.6%
+  swap_other_video  n=490  H 1.940 -> 1.944 (Wilcoxon p=7.4e-01)  diag 0.100 -> 0.101  frames flagged fake 1.4% -> 1.9%
+                    one-to-one model: frames flagged fake 0.5% -> 0.3%
+  Note: the cross-attention block has no positional encoding, so shuffling audio INSIDE a segment only
+  permutes attention columns: entropy is unchanged by construction. The shift/swap conditions are the real tests.
+
+[7] Is the low entropy caused by the fake AUDIO or the fake VIDEO? (same-video real <-> fake audio exchange)
+  audio-only  real segs given FAKE-segment audio: n=225  H 1.934 -> 1.695  (Wilcoxon p=7.5e-26)
+  audio-only  fake segs given REAL-segment audio: n= 87  H 1.651 -> 1.906  (Wilcoxon p=3.1e-11)
+  visual-only real segs given FAKE-segment audio: n=192  H 1.980 -> 1.621  (Wilcoxon p=2.5e-29)
+  visual-only fake segs given REAL-segment audio: n= 54  H 1.593 -> 1.942  (Wilcoxon p=1.7e-09)
+  both        real segs given FAKE-segment audio: n=241  H 1.926 -> 1.699  (Wilcoxon p=1.4e-25)
+  both        fake segs given REAL-segment audio: n=101  H 1.559 -> 1.840  (Wilcoxon p=5.4e-13)
+  In visual-only videos the 'fake-segment audio' is genuine audio, so those rows act as a negative control.

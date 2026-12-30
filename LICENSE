@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Muhammad Faisal Ishfaq, Muhammad Waseem, Muhammad Kamran, Muhammad Usman Ghani Khan
+Copyright (c) 2026 Muhammad Faisal Ishfaq, Muhammad Ahsan Ishfaq
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -26,9 +26,11 @@ Scope of this license
 ---------------------------------------------------------------------------
 
 This license covers the source code, the trained model weights
-(best_model.pth, best_model_notransformer.pth), the split selection files
+(best_model.pth, best_model_notransformer.pth, best_model_onetoone.pth,
+best_model_respe.pth), the split selection files
 (final_train.csv, final_test.csv, final_val.csv), and the result and analysis
-artifacts (evaluation_results.txt, attention_data.npz) distributed in this
+artifacts (evaluation_results.txt, attention_data.npz, training_history_respe.json
+and the files in 08_attention_analysis/audio_exchange/results) distributed in this
 directory.
 
 It does NOT cover the underlying LAV-DF dataset, which is redistributed here

@@ -11,7 +11,7 @@ Rather than saving every segment (gigabytes of frames/maps), it saves:
   - averaged 10x10 attention heatmaps per class (V->A and A->V, real and fake)
   - per-segment SCALAR metrics (diagonal strength, entropy, off-diagonal) so the
     visualizer can build distributions / box plots and run significance tests
-  - a few EXEMPLAR segments (with frames) that best match the theory:
+  - a few EXEMPLAR segments (with frames) with the most extreme entropy:
       real -> most spread-out V->A attention, correctly classified
       fake -> most collapsed  V->A attention, correctly classified
 
@@ -286,7 +286,7 @@ def extract(
     # Instead we:
     #   (a) accumulate the running SUM of the 10x10 maps per class  -> averaged heatmaps
     #   (b) record scalar metrics per segment (tiny)                -> distributions / stats
-    #   (c) keep a few EXEMPLAR segments (with frames) that best match the theory:
+    #   (c) keep a few EXEMPLAR segments (with frames) with the most extreme entropy:
     #         real  -> most spread-out V->A attention (highest entropy), correctly classified
     #         fake  -> most collapsed V->A attention  (lowest entropy),  correctly classified
 

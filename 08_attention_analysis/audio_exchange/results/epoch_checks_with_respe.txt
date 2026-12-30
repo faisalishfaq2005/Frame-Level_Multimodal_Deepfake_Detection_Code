@@ -1,0 +1,342 @@
+900 segments, 150 videos, checkpoints: best, e1, e2, e3, e4, e5, e6, e7
+
+[1] Detection at every epoch
+  best full  P=0.729  R=0.742  F1=0.736  AP=0.776  AUC=0.962  loc50=0.336  loc75=0.141
+  best respe P=0.849  R=0.776  F1=0.810  AP=0.874  AUC=0.973  loc50=0.499  loc75=0.288
+  best one   P=0.866  R=0.729  F1=0.792  AP=0.869  AUC=0.967  loc50=0.451  loc75=0.237
+  best one minus full: AP +0.093 [+0.049, +0.136]   F1 +0.056
+  best respe minus full: AP +0.098 [+0.057, +0.136]   F1 +0.075
+  best one minus respe: AP -0.004 [-0.028, +0.019]   F1 -0.019
+  e1   full  P=0.716  R=0.386  F1=0.502  AP=0.604  AUC=0.917  loc50=0.069  loc75=0.022
+  e1   respe P=0.570  R=0.720  F1=0.636  AP=0.648  AUC=0.934  loc50=0.114  loc75=0.042
+  e1   one   P=0.772  R=0.665  F1=0.715  AP=0.774  AUC=0.951  loc50=0.241  loc75=0.077
+  e1   one minus full: AP +0.170 [+0.132, +0.209]   F1 +0.213
+  e1   respe minus full: AP +0.044 [-0.005, +0.090]   F1 +0.134
+  e1   one minus respe: AP +0.126 [+0.079, +0.175]   F1 +0.079
+  e2   full  P=0.385  R=0.835  F1=0.527  AP=0.610  AUC=0.921  loc50=0.158  loc75=0.059
+  e2   respe P=0.737  R=0.737  F1=0.737  AP=0.782  AUC=0.962  loc50=0.299  loc75=0.116
+  e2   one   P=0.810  R=0.713  F1=0.758  AP=0.824  AUC=0.965  loc50=0.345  loc75=0.132
+  e2   one minus full: AP +0.215 [+0.174, +0.264]   F1 +0.232
+  e2   respe minus full: AP +0.172 [+0.114, +0.228]   F1 +0.210
+  e2   one minus respe: AP +0.042 [-0.003, +0.094]   F1 +0.021
+  e3   full  P=0.763  R=0.603  F1=0.673  AP=0.742  AUC=0.956  loc50=0.197  loc75=0.067
+  e3   respe P=0.765  R=0.750  F1=0.757  AP=0.818  AUC=0.966  loc50=0.437  loc75=0.199
+  e3   one   P=0.791  R=0.770  F1=0.781  AP=0.843  AUC=0.968  loc50=0.456  loc75=0.219
+  e3   one minus full: AP +0.102 [+0.063, +0.138]   F1 +0.107
+  e3   respe minus full: AP +0.077 [+0.043, +0.113]   F1 +0.084
+  e3   one minus respe: AP +0.025 [-0.003, +0.055]   F1 +0.023
+  e4   full  P=0.677  R=0.811  F1=0.738  AP=0.781  AUC=0.962  loc50=0.350  loc75=0.140
+  e4   respe P=0.793  R=0.831  F1=0.812  AP=0.875  AUC=0.978  loc50=0.522  loc75=0.276
+  e4   one   P=0.880  R=0.694  F1=0.776  AP=0.856  AUC=0.969  loc50=0.344  loc75=0.151
+  e4   one minus full: AP +0.075 [+0.033, +0.120]   F1 +0.038
+  e4   respe minus full: AP +0.094 [+0.050, +0.142]   F1 +0.074
+  e4   one minus respe: AP -0.019 [-0.045, +0.003]   F1 -0.036
+  e5   full  P=0.720  R=0.834  F1=0.772  AP=0.843  AUC=0.968  loc50=0.403  loc75=0.181
+  e5   respe P=0.835  R=0.744  F1=0.787  AP=0.861  AUC=0.975  loc50=0.474  loc75=0.240
+  e5   one   P=0.822  R=0.772  F1=0.796  AP=0.861  AUC=0.971  loc50=0.431  loc75=0.222
+  e5   one minus full: AP +0.018 [-0.013, +0.045]   F1 +0.024
+  e5   respe minus full: AP +0.018 [-0.011, +0.048]   F1 +0.015
+  e5   one minus respe: AP -0.000 [-0.028, +0.024]   F1 +0.009
+  e6   full  P=0.729  R=0.742  F1=0.736  AP=0.776  AUC=0.962  loc50=0.336  loc75=0.141
+  e6   respe P=0.757  R=0.866  F1=0.808  AP=0.884  AUC=0.979  loc50=0.662  loc75=0.369
+  e6   one   P=0.866  R=0.729  F1=0.792  AP=0.869  AUC=0.967  loc50=0.451  loc75=0.237
+  e6   one minus full: AP +0.093 [+0.049, +0.136]   F1 +0.056
+  e6   respe minus full: AP +0.108 [+0.066, +0.145]   F1 +0.072
+  e6   one minus respe: AP -0.015 [-0.042, +0.008]   F1 -0.016
+  e7   full  P=0.619  R=0.807  F1=0.701  AP=0.767  AUC=0.953  loc50=0.386  loc75=0.180
+  e7   respe P=0.849  R=0.776  F1=0.810  AP=0.874  AUC=0.973  loc50=0.499  loc75=0.288
+  e7   one   P=0.861  R=0.779  F1=0.818  AP=0.887  AUC=0.974  loc50=0.556  loc75=0.310
+  e7   one minus full: AP +0.120 [+0.080, +0.166]   F1 +0.117
+  e7   respe minus full: AP +0.106 [+0.067, +0.152]   F1 +0.110
+  e7   one minus respe: AP +0.014 [-0.007, +0.035]   F1 +0.007
+
+[2] Change in V->A entropy when the audio is replaced
+    wrong moment / other video = genuine but mismatched audio; edited audio = from a fake segment, same video
+  full  best genuine-fake gap 0.344, AUC 0.855
+         wrong moment                             +0.003 [-0.001, +0.007]
+         other video                              -0.003 [-0.024, +0.020]
+         edited audio, audio-only                 -0.233 [-0.292, -0.175]
+         genuine audio on fake seg, audio-only    +0.257 [+0.193, +0.323]
+         edited audio, face-only                  -0.358 [-0.426, -0.297]
+         genuine audio on fake seg, face-only     +0.358 [+0.296, +0.425]
+         edited audio, both                       -0.239 [-0.295, -0.186]
+         genuine audio on fake seg, both          +0.295 [+0.230, +0.358]
+  full  e1   genuine-fake gap 0.670, AUC 0.896
+         wrong moment                             +0.000 [-0.005, +0.006]
+         other video                              -0.010 [-0.042, +0.023]
+         edited audio, audio-only                 -0.384 [-0.455, -0.317]
+         genuine audio on fake seg, audio-only    +0.474 [+0.378, +0.579]
+         edited audio, face-only                  -0.567 [-0.707, -0.449]
+         genuine audio on fake seg, face-only     +0.617 [+0.499, +0.753]
+         edited audio, both                       -0.466 [-0.552, -0.389]
+         genuine audio on fake seg, both          +0.696 [+0.587, +0.808]
+  full  e2   genuine-fake gap 0.473, AUC 0.861
+         wrong moment                             +0.002 [-0.004, +0.008]
+         other video                              -0.009 [-0.034, +0.018]
+         edited audio, audio-only                 -0.297 [-0.369, -0.228]
+         genuine audio on fake seg, audio-only    +0.312 [+0.241, +0.390]
+         edited audio, face-only                  -0.461 [-0.553, -0.376]
+         genuine audio on fake seg, face-only     +0.480 [+0.401, +0.566]
+         edited audio, both                       -0.289 [-0.349, -0.231]
+         genuine audio on fake seg, both          +0.403 [+0.324, +0.484]
+  full  e3   genuine-fake gap 0.517, AUC 0.898
+         wrong moment                             +0.002 [-0.002, +0.006]
+         other video                              -0.004 [-0.033, +0.028]
+         edited audio, audio-only                 -0.398 [-0.482, -0.315]
+         genuine audio on fake seg, audio-only    +0.418 [+0.323, +0.519]
+         edited audio, face-only                  -0.493 [-0.583, -0.413]
+         genuine audio on fake seg, face-only     +0.482 [+0.410, +0.560]
+         edited audio, both                       -0.432 [-0.506, -0.360]
+         genuine audio on fake seg, both          +0.556 [+0.470, +0.639]
+  full  e4   genuine-fake gap 0.432, AUC 0.886
+         wrong moment                             +0.001 [-0.003, +0.005]
+         other video                              -0.005 [-0.033, +0.025]
+         edited audio, audio-only                 -0.314 [-0.380, -0.246]
+         genuine audio on fake seg, audio-only    +0.352 [+0.272, +0.431]
+         edited audio, face-only                  -0.457 [-0.544, -0.381]
+         genuine audio on fake seg, face-only     +0.435 [+0.361, +0.516]
+         edited audio, both                       -0.308 [-0.371, -0.244]
+         genuine audio on fake seg, both          +0.411 [+0.336, +0.484]
+  full  e5   genuine-fake gap 0.417, AUC 0.892
+         wrong moment                             +0.001 [-0.003, +0.004]
+         other video                              -0.007 [-0.034, +0.021]
+         edited audio, audio-only                 -0.326 [-0.381, -0.267]
+         genuine audio on fake seg, audio-only    +0.346 [+0.280, +0.407]
+         edited audio, face-only                  -0.420 [-0.488, -0.358]
+         genuine audio on fake seg, face-only     +0.414 [+0.348, +0.485]
+         edited audio, both                       -0.330 [-0.385, -0.273]
+         genuine audio on fake seg, both          +0.389 [+0.321, +0.454]
+  full  e6   genuine-fake gap 0.344, AUC 0.855
+         wrong moment                             +0.003 [-0.001, +0.007]
+         other video                              -0.003 [-0.024, +0.020]
+         edited audio, audio-only                 -0.233 [-0.292, -0.175]
+         genuine audio on fake seg, audio-only    +0.257 [+0.193, +0.323]
+         edited audio, face-only                  -0.358 [-0.426, -0.297]
+         genuine audio on fake seg, face-only     +0.358 [+0.296, +0.425]
+         edited audio, both                       -0.239 [-0.295, -0.186]
+         genuine audio on fake seg, both          +0.295 [+0.230, +0.358]
+  full  e7   genuine-fake gap 0.365, AUC 0.877
+         wrong moment                             +0.001 [-0.003, +0.005]
+         other video                              -0.010 [-0.034, +0.015]
+         edited audio, audio-only                 -0.313 [-0.377, -0.244]
+         genuine audio on fake seg, audio-only    +0.332 [+0.259, +0.401]
+         edited audio, face-only                  -0.405 [-0.477, -0.337]
+         genuine audio on fake seg, face-only     +0.390 [+0.317, +0.470]
+         edited audio, both                       -0.320 [-0.381, -0.261]
+         genuine audio on fake seg, both          +0.315 [+0.254, +0.377]
+  respe best genuine-fake gap 0.598, AUC 0.918
+         wrong moment                             -0.003 [-0.005, +0.000]
+         other video                              -0.005 [-0.039, +0.029]
+         edited audio, audio-only                 -0.536 [-0.622, -0.447]
+         genuine audio on fake seg, audio-only    +0.547 [+0.454, +0.639]
+         edited audio, face-only                  -0.619 [-0.719, -0.517]
+         genuine audio on fake seg, face-only     +0.643 [+0.548, +0.742]
+         edited audio, both                       -0.588 [-0.667, -0.509]
+         genuine audio on fake seg, both          +0.639 [+0.554, +0.724]
+         diagonal, genuine                        +0.160 [+0.159, +0.162]
+         diagonal, fake                           +0.153 [+0.151, +0.155]
+         diagonal change, wrong moment            -0.000 [-0.001, +0.000]
+         diagonal change, other video             +0.001 [-0.000, +0.002]
+  respe e1   genuine-fake gap 0.646, AUC 0.881
+         wrong moment                             -0.001 [-0.005, +0.003]
+         other video                              +0.000 [-0.029, +0.030]
+         edited audio, audio-only                 -0.426 [-0.525, -0.330]
+         genuine audio on fake seg, audio-only    +0.484 [+0.355, +0.614]
+         edited audio, face-only                  -0.603 [-0.710, -0.503]
+         genuine audio on fake seg, face-only     +0.652 [+0.547, +0.763]
+         edited audio, both                       -0.488 [-0.580, -0.400]
+         genuine audio on fake seg, both          +0.651 [+0.537, +0.763]
+         diagonal, genuine                        +0.128 [+0.127, +0.130]
+         diagonal, fake                           +0.130 [+0.127, +0.132]
+         diagonal change, wrong moment            +0.000 [-0.001, +0.001]
+         diagonal change, other video             -0.000 [-0.001, +0.001]
+  respe e2   genuine-fake gap 0.464, AUC 0.871
+         wrong moment                             -0.000 [-0.004, +0.003]
+         other video                              +0.002 [-0.026, +0.031]
+         edited audio, audio-only                 -0.388 [-0.475, -0.302]
+         genuine audio on fake seg, audio-only    +0.412 [+0.313, +0.512]
+         edited audio, face-only                  -0.454 [-0.549, -0.367]
+         genuine audio on fake seg, face-only     +0.450 [+0.377, +0.527]
+         edited audio, both                       -0.394 [-0.472, -0.319]
+         genuine audio on fake seg, both          +0.466 [+0.381, +0.556]
+         diagonal, genuine                        +0.128 [+0.127, +0.129]
+         diagonal, fake                           +0.131 [+0.129, +0.133]
+         diagonal change, wrong moment            +0.000 [-0.000, +0.001]
+         diagonal change, other video             +0.000 [-0.001, +0.001]
+  respe e3   genuine-fake gap 0.441, AUC 0.892
+         wrong moment                             -0.001 [-0.004, +0.002]
+         other video                              -0.008 [-0.032, +0.017]
+         edited audio, audio-only                 -0.374 [-0.452, -0.298]
+         genuine audio on fake seg, audio-only    +0.389 [+0.308, +0.475]
+         edited audio, face-only                  -0.400 [-0.474, -0.325]
+         genuine audio on fake seg, face-only     +0.423 [+0.351, +0.497]
+         edited audio, both                       -0.353 [-0.420, -0.287]
+         genuine audio on fake seg, both          +0.446 [+0.371, +0.517]
+         diagonal, genuine                        +0.140 [+0.139, +0.141]
+         diagonal, fake                           +0.141 [+0.138, +0.143]
+         diagonal change, wrong moment            +0.001 [-0.000, +0.001]
+         diagonal change, other video             +0.001 [-0.000, +0.001]
+  respe e4   genuine-fake gap 0.464, AUC 0.878
+         wrong moment                             -0.001 [-0.004, +0.002]
+         other video                              +0.001 [-0.031, +0.031]
+         edited audio, audio-only                 -0.481 [-0.578, -0.383]
+         genuine audio on fake seg, audio-only    +0.482 [+0.374, +0.591]
+         edited audio, face-only                  -0.527 [-0.623, -0.432]
+         genuine audio on fake seg, face-only     +0.489 [+0.409, +0.576]
+         edited audio, both                       -0.461 [-0.542, -0.385]
+         genuine audio on fake seg, both          +0.450 [+0.372, +0.529]
+         diagonal, genuine                        +0.142 [+0.141, +0.143]
+         diagonal, fake                           +0.138 [+0.136, +0.139]
+         diagonal change, wrong moment            +0.000 [-0.000, +0.001]
+         diagonal change, other video             +0.001 [-0.001, +0.002]
+  respe e5   genuine-fake gap 0.582, AUC 0.923
+         wrong moment                             +0.000 [-0.002, +0.003]
+         other video                              -0.007 [-0.031, +0.019]
+         edited audio, audio-only                 -0.515 [-0.600, -0.433]
+         genuine audio on fake seg, audio-only    +0.534 [+0.440, +0.632]
+         edited audio, face-only                  -0.580 [-0.679, -0.481]
+         genuine audio on fake seg, face-only     +0.600 [+0.517, +0.690]
+         edited audio, both                       -0.525 [-0.598, -0.458]
+         genuine audio on fake seg, both          +0.589 [+0.509, +0.665]
+         diagonal, genuine                        +0.147 [+0.145, +0.148]
+         diagonal, fake                           +0.147 [+0.145, +0.149]
+         diagonal change, wrong moment            -0.000 [-0.001, +0.000]
+         diagonal change, other video             +0.001 [-0.000, +0.002]
+  respe e6   genuine-fake gap 0.598, AUC 0.926
+         wrong moment                             +0.000 [-0.003, +0.003]
+         other video                              -0.008 [-0.036, +0.019]
+         edited audio, audio-only                 -0.559 [-0.644, -0.474]
+         genuine audio on fake seg, audio-only    +0.548 [+0.458, +0.638]
+         edited audio, face-only                  -0.617 [-0.709, -0.526]
+         genuine audio on fake seg, face-only     +0.624 [+0.547, +0.711]
+         edited audio, both                       -0.579 [-0.651, -0.502]
+         genuine audio on fake seg, both          +0.605 [+0.525, +0.680]
+         diagonal, genuine                        +0.156 [+0.154, +0.157]
+         diagonal, fake                           +0.151 [+0.149, +0.153]
+         diagonal change, wrong moment            -0.000 [-0.001, +0.000]
+         diagonal change, other video             +0.000 [-0.001, +0.001]
+  respe e7   genuine-fake gap 0.598, AUC 0.918
+         wrong moment                             -0.003 [-0.005, +0.000]
+         other video                              -0.005 [-0.039, +0.029]
+         edited audio, audio-only                 -0.536 [-0.622, -0.447]
+         genuine audio on fake seg, audio-only    +0.547 [+0.454, +0.639]
+         edited audio, face-only                  -0.619 [-0.719, -0.517]
+         genuine audio on fake seg, face-only     +0.643 [+0.548, +0.742]
+         edited audio, both                       -0.588 [-0.667, -0.509]
+         genuine audio on fake seg, both          +0.639 [+0.554, +0.724]
+         diagonal, genuine                        +0.160 [+0.159, +0.162]
+         diagonal, fake                           +0.153 [+0.151, +0.155]
+         diagonal change, wrong moment            -0.000 [-0.001, +0.000]
+         diagonal change, other video             +0.001 [-0.000, +0.002]
+
+[2b] Genuine segments: frames flagged fake (%) with own audio, and change with mismatched genuine audio
+  full  best own 1.6%   wrong moment +0.1 [-0.3, +0.4]   other video +0.2 [-0.5, +0.9]
+  full  e1   own 0.3%   wrong moment -0.0 [-0.1, +0.0]   other video -0.1 [-0.4, +0.1]
+  full  e2   own 12.2%   wrong moment +0.1 [-0.6, +0.8]   other video +2.1 [-0.9, +4.9]
+  full  e3   own 0.6%   wrong moment +0.1 [-0.1, +0.3]   other video +0.0 [-0.4, +0.4]
+  full  e4   own 2.2%   wrong moment +0.3 [-0.1, +0.6]   other video +0.3 [-0.7, +1.3]
+  full  e5   own 0.8%   wrong moment -0.1 [-0.4, +0.2]   other video +0.3 [-0.3, +0.9]
+  full  e6   own 1.6%   wrong moment +0.1 [-0.3, +0.4]   other video +0.2 [-0.5, +0.9]
+  full  e7   own 3.9%   wrong moment +0.8 [+0.2, +1.4]   other video +0.1 [-1.3, +1.4]
+  respe best own 0.3%   wrong moment -0.0 [-0.2, +0.1]   other video -0.0 [-0.3, +0.2]
+  respe e1   own 3.9%   wrong moment +0.2 [-0.3, +0.6]   other video +0.2 [-1.4, +1.5]
+  respe e2   own 1.2%   wrong moment -0.0 [-0.3, +0.2]   other video -0.5 [-1.5, +0.2]
+  respe e3   own 0.9%   wrong moment -0.0 [-0.3, +0.2]   other video -0.4 [-1.1, +0.1]
+  respe e4   own 0.6%   wrong moment -0.0 [-0.4, +0.3]   other video +0.2 [-0.4, +0.6]
+  respe e5   own 0.4%   wrong moment -0.1 [-0.3, +0.2]   other video -0.2 [-0.6, +0.1]
+  respe e6   own 1.0%   wrong moment -0.1 [-0.3, +0.2]   other video -0.2 [-0.7, +0.3]
+  respe e7   own 0.3%   wrong moment -0.0 [-0.2, +0.1]   other video -0.0 [-0.3, +0.2]
+  one   best own 0.5%   wrong moment -0.0 [-0.2, +0.2]   other video +0.0 [-0.2, +0.3]
+  one   e1   own 0.4%   wrong moment +0.1 [-0.1, +0.3]   other video +0.1 [-0.1, +0.4]
+  one   e2   own 0.3%   wrong moment +0.0 [-0.1, +0.1]   other video +0.0 [-0.2, +0.2]
+  one   e3   own 0.8%   wrong moment +0.1 [-0.3, +0.4]   other video +0.4 [-0.1, +0.9]
+  one   e4   own 0.2%   wrong moment +0.0 [-0.1, +0.2]   other video +0.0 [-0.1, +0.2]
+  one   e5   own 0.3%   wrong moment +0.3 [+0.1, +0.5]   other video +0.4 [+0.1, +0.7]
+  one   e6   own 0.5%   wrong moment -0.0 [-0.2, +0.2]   other video +0.0 [-0.2, +0.3]
+  one   e7   own 0.5%   wrong moment +0.1 [-0.2, +0.4]   other video +0.2 [-0.3, +0.5]
+
+[3] Fake frames flagged (%), matched exchange over ALL genuine segments of the same video
+  full best audio-only n= 87  original 63.5 [55,72]  audio kept 45.8 [40,52]  face kept 2.2 [1,4]  neither 1.2 [0,2]  audio-face +43.6 [+37,+51]
+  full best face-only  n= 54  original 65.8 [56,76]  audio kept 35.8 [29,43]  face kept 14.3 [7,22]  neither 1.1 [0,2]  audio-face +21.5 [+11,+31]
+  full best both       n=101  original 87.2 [82,92]  audio kept 42.8 [37,48]  face kept 26.6 [19,35]  neither 2.2 [1,4]  audio-face +16.2 [+8,+23]
+  full e1   audio-only n= 87  original 25.4 [19,33]  audio kept 17.0 [13,22]  face kept 0.0 [0,0]  neither 0.0 [0,0]  audio-face +17.0 [+13,+22]
+  full e1   face-only  n= 54  original 44.8 [34,56]  audio kept 25.0 [17,34]  face kept 0.5 [0,1]  neither 0.3 [0,1]  audio-face +24.5 [+16,+33]
+  full e1   both       n=101  original 49.2 [40,58]  audio kept 17.9 [13,24]  face kept 0.6 [0,1]  neither 0.1 [0,0]  audio-face +17.2 [+12,+23]
+  full e2   audio-only n= 87  original 73.9 [66,82]  audio kept 60.0 [53,67]  face kept 18.2 [12,25]  neither 11.2 [7,16]  audio-face +41.8 [+35,+49]
+  full e2   face-only  n= 54  original 73.6 [66,82]  audio kept 49.8 [42,58]  face kept 30.2 [21,40]  neither 9.3 [4,16]  audio-face +19.6 [+9,+30]
+  full e2   both       n=101  original 92.6 [88,96]  audio kept 58.8 [53,65]  face kept 45.6 [37,54]  neither 11.9 [8,17]  audio-face +13.2 [+3,+23]
+  full e3   audio-only n= 87  original 44.6 [36,53]  audio kept 32.0 [27,38]  face kept 0.2 [0,1]  neither 0.1 [0,0]  audio-face +31.8 [+27,+38]
+  full e3   face-only  n= 54  original 52.9 [43,62]  audio kept 29.6 [22,37]  face kept 1.5 [0,3]  neither 0.5 [0,1]  audio-face +28.1 [+20,+36]
+  full e3   both       n=101  original 76.0 [70,82]  audio kept 32.1 [27,38]  face kept 5.1 [2,9]  neither 0.5 [0,1]  audio-face +27.0 [+21,+33]
+  full e4   audio-only n= 87  original 75.3 [68,82]  audio kept 57.3 [52,63]  face kept 2.5 [1,5]  neither 1.8 [1,3]  audio-face +54.9 [+49,+61]
+  full e4   face-only  n= 54  original 67.2 [59,76]  audio kept 47.2 [39,56]  face kept 13.6 [7,22]  neither 0.9 [0,2]  audio-face +33.6 [+23,+43]
+  full e4   both       n=101  original 90.4 [85,95]  audio kept 51.1 [45,57]  face kept 27.4 [19,36]  neither 3.4 [1,6]  audio-face +23.7 [+14,+33]
+  full e5   audio-only n= 87  original 81.1 [74,88]  audio kept 77.2 [71,84]  face kept 0.8 [0,2]  neither 0.1 [0,0]  audio-face +76.4 [+70,+83]
+  full e5   face-only  n= 54  original 66.1 [57,76]  audio kept 56.0 [47,66]  face kept 4.4 [1,8]  neither 1.0 [0,2]  audio-face +51.5 [+41,+62]
+  full e5   both       n=101  original 90.5 [86,95]  audio kept 66.8 [60,73]  face kept 11.8 [7,18]  neither 1.1 [0,2]  audio-face +55.0 [+47,+63]
+  full e6   audio-only n= 87  original 63.5 [55,72]  audio kept 45.8 [40,52]  face kept 2.2 [1,4]  neither 1.2 [0,2]  audio-face +43.6 [+37,+51]
+  full e6   face-only  n= 54  original 65.8 [56,76]  audio kept 35.8 [29,43]  face kept 14.3 [7,22]  neither 1.1 [0,2]  audio-face +21.5 [+11,+31]
+  full e6   both       n=101  original 87.2 [82,92]  audio kept 42.8 [37,48]  face kept 26.6 [19,35]  neither 2.2 [1,4]  audio-face +16.2 [+8,+23]
+  full e7   audio-only n= 87  original 70.4 [62,78]  audio kept 53.9 [47,61]  face kept 9.1 [4,15]  neither 3.7 [1,7]  audio-face +44.8 [+38,+51]
+  full e7   face-only  n= 54  original 70.9 [63,80]  audio kept 43.1 [35,51]  face kept 26.5 [17,38]  neither 3.8 [1,8]  audio-face +16.6 [+4,+28]
+  full e7   both       n=101  original 91.0 [86,95]  audio kept 46.0 [40,52]  face kept 38.0 [30,47]  neither 3.8 [1,7]  audio-face +8.0 [-1,+17]
+  respebest audio-only n= 87  original 70.5 [63,78]  audio kept 55.8 [50,61]  face kept 0.0 [0,0]  neither 0.0 [0,0]  audio-face +55.8 [+50,+61]
+  respebest face-only  n= 54  original 71.3 [62,81]  audio kept 40.2 [32,49]  face kept 7.8 [2,15]  neither 0.0 [0,0]  audio-face +32.4 [+22,+43]
+  respebest both       n=101  original 85.5 [81,90]  audio kept 50.3 [43,57]  face kept 14.6 [9,21]  neither 0.6 [0,1]  audio-face +35.6 [+28,+44]
+  respee1   audio-only n= 87  original 67.4 [59,75]  audio kept 50.9 [45,57]  face kept 7.9 [3,14]  neither 3.3 [1,6]  audio-face +43.0 [+36,+50]
+  respee1   face-only  n= 54  original 61.7 [52,72]  audio kept 52.0 [44,61]  face kept 7.2 [3,13]  neither 2.4 [1,5]  audio-face +44.7 [+35,+54]
+  respee1   both       n=101  original 83.3 [78,89]  audio kept 51.0 [44,57]  face kept 13.2 [8,19]  neither 3.9 [1,7]  audio-face +37.8 [+29,+46]
+  respee2   audio-only n= 87  original 64.1 [56,73]  audio kept 51.2 [45,58]  face kept 0.9 [0,2]  neither 0.7 [0,2]  audio-face +50.3 [+44,+56]
+  respee2   face-only  n= 54  original 65.2 [57,74]  audio kept 51.4 [42,61]  face kept 4.7 [1,9]  neither 0.3 [0,1]  audio-face +46.7 [+36,+57]
+  respee2   both       n=101  original 83.1 [77,89]  audio kept 45.2 [38,52]  face kept 13.4 [8,20]  neither 2.1 [0,5]  audio-face +31.8 [+23,+41]
+  respee3   audio-only n= 87  original 59.1 [50,68]  audio kept 46.4 [38,54]  face kept 0.4 [0,1]  neither 0.2 [0,1]  audio-face +46.0 [+38,+54]
+  respee3   face-only  n= 54  original 66.2 [58,75]  audio kept 38.0 [28,48]  face kept 6.8 [2,13]  neither 0.5 [0,1]  audio-face +31.2 [+21,+42]
+  respee3   both       n=101  original 85.2 [79,90]  audio kept 42.7 [35,51]  face kept 12.7 [7,20]  neither 1.5 [0,3]  audio-face +30.0 [+22,+38]
+  respee4   audio-only n= 87  original 78.2 [71,85]  audio kept 64.0 [58,70]  face kept 0.6 [0,1]  neither 0.3 [0,1]  audio-face +63.4 [+57,+69]
+  respee4   face-only  n= 54  original 69.0 [61,78]  audio kept 44.8 [35,55]  face kept 4.9 [1,11]  neither 0.4 [0,1]  audio-face +39.9 [+27,+52]
+  respee4   both       n=101  original 90.6 [86,95]  audio kept 53.3 [45,62]  face kept 14.2 [9,20]  neither 0.8 [0,2]  audio-face +39.1 [+31,+47]
+  respee5   audio-only n= 87  original 58.4 [50,68]  audio kept 42.9 [37,49]  face kept 0.0 [0,0]  neither 0.0 [0,0]  audio-face +42.9 [+37,+49]
+  respee5   face-only  n= 54  original 63.4 [54,73]  audio kept 33.0 [24,43]  face kept 4.4 [1,9]  neither 0.0 [0,0]  audio-face +28.6 [+19,+39]
+  respee5   both       n=101  original 85.5 [80,91]  audio kept 31.5 [25,38]  face kept 11.7 [7,18]  neither 0.9 [0,2]  audio-face +19.8 [+13,+27]
+  respee6   audio-only n= 87  original 82.0 [75,89]  audio kept 68.0 [63,73]  face kept 0.2 [0,1]  neither 1.0 [0,2]  audio-face +67.7 [+63,+73]
+  respee6   face-only  n= 54  original 79.6 [72,88]  audio kept 52.8 [43,62]  face kept 19.5 [11,29]  neither 0.5 [0,1]  audio-face +33.3 [+18,+48]
+  respee6   both       n=101  original 93.6 [90,97]  audio kept 61.8 [55,68]  face kept 36.1 [29,44]  neither 1.3 [0,2]  audio-face +25.7 [+17,+35]
+  respee7   audio-only n= 87  original 70.5 [63,78]  audio kept 55.8 [50,61]  face kept 0.0 [0,0]  neither 0.0 [0,0]  audio-face +55.8 [+50,+61]
+  respee7   face-only  n= 54  original 71.3 [62,81]  audio kept 40.2 [32,49]  face kept 7.8 [2,15]  neither 0.0 [0,0]  audio-face +32.4 [+22,+43]
+  respee7   both       n=101  original 85.5 [81,90]  audio kept 50.3 [43,57]  face kept 14.6 [9,21]  neither 0.6 [0,1]  audio-face +35.6 [+28,+44]
+  one  best audio-only n= 87  original 59.8 [51,69]  audio kept 38.1 [32,44]  face kept 0.9 [0,2]  neither 0.3 [0,1]  audio-face +37.2 [+32,+43]
+  one  best face-only  n= 54  original 65.9 [56,76]  audio kept 34.6 [26,44]  face kept 15.6 [7,26]  neither 0.0 [0,0]  audio-face +19.0 [+5,+31]
+  one  best both       n=101  original 85.2 [80,90]  audio kept 40.7 [35,47]  face kept 41.0 [33,49]  neither 1.2 [0,2]  audio-face -0.3 [-10,+10]
+  one  e1   audio-only n= 87  original 49.3 [41,58]  audio kept 40.7 [34,48]  face kept 0.5 [0,1]  neither 0.1 [0,0]  audio-face +40.2 [+34,+47]
+  one  e1   face-only  n= 54  original 67.2 [58,77]  audio kept 48.2 [40,57]  face kept 3.9 [1,7]  neither 0.1 [0,0]  audio-face +44.3 [+36,+53]
+  one  e1   both       n=101  original 81.4 [76,87]  audio kept 41.9 [36,48]  face kept 12.0 [8,17]  neither 0.5 [0,1]  audio-face +29.9 [+22,+38]
+  one  e2   audio-only n= 87  original 56.0 [48,64]  audio kept 39.4 [33,46]  face kept 1.6 [0,4]  neither 0.0 [0,0]  audio-face +37.8 [+31,+45]
+  one  e2   face-only  n= 54  original 64.0 [55,74]  audio kept 46.0 [36,57]  face kept 3.4 [1,7]  neither 0.3 [0,1]  audio-face +42.6 [+32,+54]
+  one  e2   both       n=101  original 85.4 [80,90]  audio kept 35.7 [30,42]  face kept 22.7 [16,29]  neither 0.6 [0,1]  audio-face +12.9 [+5,+21]
+  one  e3   audio-only n= 87  original 67.3 [60,75]  audio kept 47.5 [42,53]  face kept 1.5 [0,3]  neither 0.6 [0,1]  audio-face +46.0 [+40,+52]
+  one  e3   face-only  n= 54  original 65.7 [57,75]  audio kept 46.8 [38,56]  face kept 19.6 [12,28]  neither 0.1 [0,0]  audio-face +27.2 [+15,+39]
+  one  e3   both       n=101  original 88.1 [83,93]  audio kept 46.5 [40,53]  face kept 45.5 [38,53]  neither 1.2 [0,3]  audio-face +1.0 [-9,+11]
+  one  e4   audio-only n= 87  original 54.3 [46,62]  audio kept 38.8 [32,45]  face kept 0.8 [0,2]  neither 0.5 [0,1]  audio-face +38.0 [+32,+44]
+  one  e4   face-only  n= 54  original 64.5 [56,73]  audio kept 32.9 [25,41]  face kept 11.3 [4,21]  neither 0.0 [0,0]  audio-face +21.6 [+8,+33]
+  one  e4   both       n=101  original 83.7 [79,88]  audio kept 35.8 [30,42]  face kept 30.3 [24,37]  neither 0.6 [0,1]  audio-face +5.5 [-3,+14]
+  one  e5   audio-only n= 87  original 68.8 [61,77]  audio kept 52.1 [47,58]  face kept 1.2 [0,3]  neither 0.4 [0,1]  audio-face +50.9 [+46,+56]
+  one  e5   face-only  n= 54  original 66.0 [58,75]  audio kept 52.0 [43,62]  face kept 12.4 [6,20]  neither 0.1 [0,0]  audio-face +39.6 [+28,+51]
+  one  e5   both       n=101  original 86.5 [82,91]  audio kept 49.8 [43,56]  face kept 35.9 [28,44]  neither 0.7 [0,2]  audio-face +13.9 [+5,+23]
+  one  e6   audio-only n= 87  original 59.8 [51,69]  audio kept 38.1 [32,44]  face kept 0.9 [0,2]  neither 0.3 [0,1]  audio-face +37.2 [+32,+43]
+  one  e6   face-only  n= 54  original 65.9 [56,76]  audio kept 34.6 [26,44]  face kept 15.6 [7,26]  neither 0.0 [0,0]  audio-face +19.0 [+5,+31]
+  one  e6   both       n=101  original 85.2 [80,90]  audio kept 40.7 [35,47]  face kept 41.0 [33,49]  neither 1.2 [0,2]  audio-face -0.3 [-10,+10]
+  one  e7   audio-only n= 87  original 71.5 [64,79]  audio kept 56.2 [50,62]  face kept 0.7 [0,1]  neither 0.4 [0,1]  audio-face +55.5 [+50,+62]
+  one  e7   face-only  n= 54  original 60.9 [50,72]  audio kept 42.3 [32,53]  face kept 13.8 [7,22]  neither 0.3 [0,1]  audio-face +28.5 [+17,+40]
+  one  e7   both       n=101  original 85.0 [80,90]  audio kept 45.4 [39,52]  face kept 33.9 [27,42]  neither 1.1 [0,2]  audio-face +11.4 [+3,+20]
+
+[4] How many of the 7 epochs agree?
+  one has higher AP than full: 7/7   interval above 0: 6/7   interval below 0: 0/7   higher F1: 7/7
+  respe has higher AP than full: 7/7   interval above 0: 5/7   interval below 0: 0/7   higher F1: 7/7
+  one has higher AP than respe: 4/7   interval above 0: 1/7   interval below 0: 0/7   higher F1: 5/7
+  full: entropy lower on fakes (AUC > 0.6): 7/7
+  full: face-only, edited-moment audio lowers entropy (CI<0): 7/7   by more than both mismatch conditions: 7/7
+  respe: entropy lower on fakes (AUC > 0.6): 7/7
+  respe: face-only, edited-moment audio lowers entropy (CI<0): 7/7   by more than both mismatch conditions: 7/7
+  full: face-only, audio contributes more than face: 7/7   interval above 0: 7/7
+  respe: face-only, audio contributes more than face: 7/7   interval above 0: 7/7
+  one: face-only, audio contributes more than face: 7/7   interval above 0: 7/7

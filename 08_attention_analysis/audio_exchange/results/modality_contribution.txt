@@ -1,0 +1,15 @@
+[1] Fake frames flagged (%), mean over fake segments [95% CI, video bootstrap]
+  main     audio-only   n= 80  original 64.9 [57,74] | its audio + genuine face 45.2 [38,52] | its face + genuine audio 1.0 [0,3] | audio minus face CI [+36,+51]
+  main     visual-only  n= 53  original 65.1 [55,75] | its audio + genuine face 34.7 [27,42] | its face + genuine audio 17.7 [9,29] | audio minus face CI [+5,+28]
+  main     both         n= 92  original 88.5 [83,93] | its audio + genuine face 43.2 [36,50] | its face + genuine audio 27.0 [18,37] | audio minus face CI [+6,+26]
+  onetoone audio-only   n= 80  original 60.7 [52,70] | its audio + genuine face 38.2 [31,45] | its face + genuine audio 1.2 [0,3] | audio minus face CI [+30,+44]
+  onetoone visual-only  n= 53  original 65.3 [55,75] | its audio + genuine face 32.8 [24,42] | its face + genuine audio 16.5 [7,27] | audio minus face CI [+2,+30]
+  onetoone both         n= 92  original 85.4 [79,91] | its audio + genuine face 42.9 [35,50] | its face + genuine audio 40.6 [32,50] | audio minus face CI [-7,+11]
+
+[2] Entropy after the exchange, by direction
+  v2a audio-only   genuine 1.934 -> 1.695   fake 1.651 -> 1.906
+  v2a visual-only  genuine 1.980 -> 1.621   fake 1.593 -> 1.942
+  v2a both         genuine 1.926 -> 1.699   fake 1.559 -> 1.840
+  a2v audio-only   genuine 1.610 -> 1.505   fake 1.522 -> 1.592
+  a2v visual-only  genuine 1.582 -> 1.485   fake 1.507 -> 1.580
+  a2v both         genuine 1.591 -> 1.491   fake 1.543 -> 1.564

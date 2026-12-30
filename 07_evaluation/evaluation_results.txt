@@ -50,3 +50,60 @@
 "fn": 384,
 "tp": 512}
 }
+
+{
+  "run_tag": "onetoone",
+  "architecture": "Model_with_one_to_one_cross_attn",
+  "split": "test",
+  "checkpoint": "best_model_onetoone.pth",
+  "threshold": 0.5,
+  "n_segments": 900,
+  "n_frames": 9000,
+  "n_real": 8104,
+  "n_fake": 896,
+  "accuracy": 0.9618888888888889,
+  "precision_fake": 0.8671978751660027,
+  "recall_fake": 0.7287946428571429,
+  "f1_fake": 0.7919951485748938,
+  "specificity": 0.9876604146100691,
+  "precision_macro": 0.9188663075357114,
+  "recall_macro": 0.8582275287336061,
+  "f1_macro": 0.8855089191593202,
+  "roc_auc": 0.9664403215784092,
+  "pr_auc": 0.8692686688296377,
+  "confusion_matrix": {
+    "tn": 8004,
+    "fp": 100,
+    "fn": 243,
+    "tp": 653
+  }
+}
+
+{
+  "run_tag": "respe",
+  "architecture": "Model_with_residual_pe_cross_attn",
+  "split": "test",
+  "checkpoint": "best_model_respe.pth",
+  "note": "Computed from 08_attention_analysis/audio_exchange/results/v2_epoch_checks_respe.npz (full-precision inference). The other three entries come from the evaluation scripts (mixed precision); on those models the two routes differ by at most 0.002.",
+  "threshold": 0.5,
+  "n_segments": 900,
+  "n_frames": 9000,
+  "n_real": 8104,
+  "n_fake": 896,
+  "accuracy": 0.9638888888888889,
+  "precision_fake": 0.8485958485958486,
+  "recall_fake": 0.7756696428571429,
+  "f1_fake": 0.8104956268221575,
+  "specificity": 0.9846989141164857,
+  "precision_macro": 0.912013362508412,
+  "recall_macro": 0.8801842784868144,
+  "f1_macro": 0.895269305581788,
+  "roc_auc": 0.9726613455877169,
+  "pr_auc": 0.8735048213274622,
+  "confusion_matrix": {
+    "tn": 7980,
+    "fp": 124,
+    "fn": 201,
+    "tp": 695
+  }
+}

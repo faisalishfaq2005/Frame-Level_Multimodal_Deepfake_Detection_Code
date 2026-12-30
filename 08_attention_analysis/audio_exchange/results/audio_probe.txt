@@ -1,0 +1,18 @@
+frames 9000, fake 896
+
+[1] Probe trained and tested within type (5-fold, grouped by video): AUC / AP (base rate)
+  all bands                                   audio-only 0.883/0.486 (0.116)  visual-only 0.624/0.259 (0.051)  both 0.927/0.736 (0.119)
+  loudness/dynamics only (3 summary numbers)  audio-only 0.625/0.345 (0.116)  visual-only 0.643/0.291 (0.051)  both 0.668/0.361 (0.119)
+  high bands 96-127                           audio-only 0.859/0.415 (0.116)  visual-only 0.608/0.269 (0.051)  both 0.880/0.634 (0.119)
+  low bands 0-63                              audio-only 0.749/0.432 (0.116)  visual-only 0.657/0.290 (0.051)  both 0.780/0.478 (0.119)
+
+[2] Transfer: train on audio-only + both, test on visual-only
+  all bands                                   AUC=0.629 AP=0.208
+  loudness/dynamics only (3 summary numbers)  AUC=0.640 AP=0.295
+  high bands 96-127                           AUC=0.620 AP=0.163
+  low bands 0-63                              AUC=0.628 AP=0.274
+
+[3] Mean (min-max scaled) log-mel, fake minus genuine frames, by band group
+  audio-only  0-15:-0.079 16-31:-0.127 32-47:-0.100 48-63:-0.096 64-79:-0.100 80-95:-0.092 96-111:-0.055 112-127:-0.063
+  visual-only 0-15:-0.107 16-31:-0.142 32-47:-0.134 48-63:-0.131 64-79:-0.134 80-95:-0.138 96-111:-0.141 112-127:-0.121
+  both        0-15:-0.089 16-31:-0.118 32-47:-0.112 48-63:-0.111 64-79:-0.128 80-95:-0.101 96-111:-0.074 112-127:-0.082

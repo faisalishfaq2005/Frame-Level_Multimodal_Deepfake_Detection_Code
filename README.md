@@ -1,12 +1,31 @@
-# Frame-Level Multimodal Deepfake Detection Using Bidirectional Cross-Attention and Temporal Transformer
+# Attention Without Alignment: What Cross-Modal Attention Learns in Audio-Visual Deepfake Localization
 
-Code, trained weights and result files accompanying the paper.
+Code, trained weights and result files accompanying the paper (working title).
 
-The model takes a segment of 10 consecutive video frames and their 10 aligned
-audio windows, fuses the two modalities with a bidirectional cross-attention
-block, models the fused sequence with a temporal transformer, and emits one
-real/fake decision **per frame**, so manipulated spans can be localised in time
-rather than the whole video receiving a single label.
+Audio-visual deepfake detectors often use cross-attention in the hope that it checks
+whether voice and face match. This repository trains frame-level detectors that differ
+only in one component, and then tests what the attention has learned by exchanging the
+audio while keeping the video frames.
+
+Each model takes a segment of 10 consecutive sampled frames and their 10 aligned audio
+windows, and emits one real/fake decision **per frame**, so manipulated spans can be
+localised in time.
+
+| Model | Fusion of audio and video | Tag |
+|---|---|---|
+| Cross-attention (CA) | attended features only | *(none)*, `full`, `main` |
+| Residual cross-attention (CA-Res) | own features + attended features, with positional encoding | `respe` |
+| Same-timestamp fusion | features of the same frame concatenated, no attention | `onetoone`, `one` |
+| No temporal transformer | as CA, but each frame classified independently | `notransformer` |
+
+**Main findings** (150 LAV-DF test videos; one training run per model)
+
+1. In both cross-attention designs, replacing genuine audio with mismatched genuine audio
+   changes neither the video→audio attention entropy nor the predictions measurably.
+2. The attention does react to audio from the edited moment, even in videos where only the
+   face was manipulated.
+3. Same-timestamp fusion detects better than CA. CA-Res closes that gap, but shows no
+   measurable gain over same-timestamp fusion (AP +0.004, 95% CI [−0.018, +0.029]).
 
 Everything here is organised as a pipeline. Each numbered folder is one stage,
 and the stages must be run in order — each one consumes the output of the
@@ -17,7 +36,7 @@ previous one.
 ## Contents
 
 ```
-CodeFilesModelWeights/
+Frame-Level_Multimodal_Deepfake_Detection_Code/
 │
 ├── 00_metadata/                                          Build the metadata table
 │   └── build_metadata_csv.py
@@ -45,23 +64,34 @@ CodeFilesModelWeights/
 ├── 05_data_preprocessing_stage5_spectrograms_and_shards/ Log-Mel + WebDataset shards
 │   └── modal_preprocess.py
 │
-├── 06_training/                                          Full model + ablation
-│   ├── modal_train_script.py
-│   └── modal_train_notransformer.py
+├── 06_training/                                          Four models
+│   ├── modal_train_script.py                             CA
+│   ├── modal_train_notransformer.py                      no temporal transformer
+│   ├── modal_train_onetoone.py                           same-timestamp fusion
+│   ├── modal_train_residual_pe.py                        CA-Res
+│   └── training_history_respe.json
 │
 ├── 07_evaluation/                                        Frame-level metrics
 │   ├── modal_evaluate.py
 │   ├── modal_evaluate_notransformer.py
+│   ├── modal_evaluate_onetoone.py
+│   ├── modal_evaluate_residual_pe.py
 │   └── evaluation_results.txt
 │
-├── 08_attention_analysis/                                Attention dispersion study
+├── 08_attention_analysis/                                What the attention learned
 │   ├── modal_attention_extract.py
 │   ├── visualize_attention.py
-│   └── attention_data.npz
+│   ├── attention_data.npz
+│   └── audio_exchange/                                   Audio-exchange experiments
+│       ├── README.md
+│       ├── modal_*.py, *.py
+│       └── results/
 │
 ├── 09_model_weights/                                     Trained checkpoints
 │   ├── best_model.pth
-│   └── best_model_notransformer.pth
+│   ├── best_model_notransformer.pth
+│   ├── best_model_onetoone.pth
+│   └── best_model_respe.pth
 │
 ├── README.md
 └── LICENSE
@@ -100,7 +130,14 @@ modal volume create deepfake-shards
 modal volume create deepfake-checkpoints
 ```
 
-Stage 8's plotting step (`visualize_attention.py`) runs locally:
+On Windows, set `PYTHONUTF8=1` before running Modal commands (`set PYTHONUTF8=1` in cmd,
+`$env:PYTHONUTF8 = "1"` in PowerShell).
+
+The weights are stored with [Git LFS](https://git-lfs.com): run `git lfs install` before
+cloning, or `git lfs pull` afterwards.
+
+`visualize_attention.py` and the analysis scripts in `08_attention_analysis/audio_exchange/`
+run locally:
 
 ```
 pip install numpy matplotlib seaborn pandas scipy scikit-learn
@@ -154,6 +191,9 @@ reproduce the exact splits — they fully determine which videos were used.
 > Of these candidates, Stage 5 uses the first **2,000 / 150 / 75** in sorted
 > filename order. The test split of 150 videos × 60 frames is what produces the
 > 9,000 frame-level decisions reported in the paper.
+>
+> Manipulation types (both / audio only / face only): train 699 / 668 / 633, validation
+> 25 / 23 / 27, test 57 / 52 / 41.
 
 ---
 
@@ -172,7 +212,7 @@ For every video listed in the corresponding `final_*.csv`:
   timestamps**.
 - At each timestamp, run **MTCNN** face detection and crop the first detected
   face; if no face is found, fall back to the full frame. Resize to 224×224.
-- Label each timestamp with `overlaps_fake_period()`, which marks a frame `1`
+- Label each timestamp with `find_fake_periods()`, which marks a frame `1`
   when its timestamp falls inside any annotated `fake_periods` interval and `0`
   otherwise.
 - Save each frame as `{video_id}_frame_{index}_{label}.jpg` — the label is
@@ -189,6 +229,11 @@ python 02_data_preprocessing_stage2_frame_audio_extraction/train_script2.py
 python 02_data_preprocessing_stage2_frame_audio_extraction/test_script.py
 python 02_data_preprocessing_stage2_frame_audio_extraction/val_script.py
 ```
+
+> **Known issue.** The fallback for a video that cannot be read refers to an undefined
+> variable, so such a video stops the script with a `NameError`; it is not silently
+> replaced. All videos used in the paper are present (12,000 / 450 / 900 segments =
+> 2,000 / 75 / 150 videos × 6).
 
 ---
 
@@ -278,6 +323,9 @@ Audio processing per frame:
 | Length | pad or truncate to 64 frames |
 | Scale | per-spectrogram min–max to `[-1, 1]`, stored as float16 |
 
+Each audio window covers about 0.13 s, so typically only about 11 of the 64 spectrogram
+columns contain audio and the rest is constant padding.
+
 Each shard holds up to 256 segments; one segment is
 `frame00.jpg … frame09.jpg` + `audio.npy` `[10,1,128,64]` + `labels.npy` `[10]`.
 
@@ -294,7 +342,7 @@ modal run 05_data_preprocessing_stage5_spectrograms_and_shards/modal_preprocess.
 
 📁 `06_training/`
 
-**`modal_train_script.py`** — the full model (A10G GPU)
+**`modal_train_script.py`** — cross-attention model, CA (A10G GPU)
 
 Architecture:
 
@@ -302,7 +350,7 @@ Architecture:
 |---|---|
 | Visual encoder | EfficientNet-B1 (`IMAGENET1K_V2`) → avgpool → Linear(1280→768), dropout 0.1 |
 | Audio encoder | Conv2d(1→32)→BN→ReLU→MaxPool2d(2), Conv2d(32→64)→BN→ReLU→MaxPool2d(2), Conv2d(64→128)→BN→ReLU→AdaptiveAvgPool2d(1), then Linear(128→768), dropout 0.2 |
-| Cross-attention | Two `MultiheadAttention` blocks (768-d, 4 heads, dropout 0.1): video→audio and audio→video, each preceded by LayerNorm; outputs concatenated and projected 1536→768 |
+| Cross-attention | Two `MultiheadAttention` blocks (768-d, 4 heads, dropout 0.1): video→audio and audio→video, each preceded by LayerNorm; outputs concatenated and projected 1536→768. **No residual connection and no positional encoding** |
 | Temporal transformer | Sinusoidal positional encoding + 2 `TransformerEncoderLayer` (768-d, 4 heads, FFN 3072, dropout 0.2) |
 | Head | Linear(768→1) per frame, dropout 0.3 |
 
@@ -319,9 +367,34 @@ frames. The same `Linear(768,1)` and `Dropout(0.3)` are retained, so the only
 difference is the positional encoding plus the two self-attention layers. All
 artifacts are tagged `notransformer`.
 
+**`modal_train_onetoone.py`** — same-timestamp fusion
+
+Replaces the cross-attention block by `W[v_t ; a_t]`: the two features of the same frame
+are concatenated and projected 1536→768. The file originally used on Modal for this run
+was not kept; the script joins the original model class to the training code shared by
+the other variants. The released weights load into it with no missing or unexpected keys.
+
+**`modal_train_residual_pe.py`** — residual cross-attention, CA-Res
+
+Adds the sinusoidal positional encoding to the normalised inputs of the attention block and
+a residual path around it, `W[v + Attn(v→a) ; a + Attn(a→v)]`. This adds no trainable
+parameters, and without its attention terms the model is exactly same-timestamp fusion.
+It uses seed 0 and logs to a JSON file instead of W&B; its loss history is in
+`training_history_respe.json`. It refuses to overwrite an earlier run unless given
+`--overwrite`; the other three scripts replace existing files of the same name.
+
+| Model | Parameters | Selected epoch (lowest validation loss) |
+|---|---|---|
+| CA | 27.8 M | 6 |
+| CA-Res | 27.8 M | 7 |
+| Same-timestamp | 23.0 M | 6 |
+| No temporal transformer | 13.6 M | not recorded |
+
 ```bash
 modal run --detach 06_training/modal_train_script.py
 modal run --detach 06_training/modal_train_notransformer.py
+modal run --detach 06_training/modal_train_onetoone.py
+modal run --detach 06_training/modal_train_residual_pe.py
 ```
 
 ---
@@ -330,7 +403,8 @@ modal run --detach 06_training/modal_train_notransformer.py
 
 📁 `07_evaluation/`
 
-**`modal_evaluate.py`** and **`modal_evaluate_notransformer.py`**
+**`modal_evaluate.py`**, **`modal_evaluate_notransformer.py`**,
+**`modal_evaluate_onetoone.py`** and **`modal_evaluate_residual_pe.py`**
 
 Run the trained checkpoints over the test shards and report frame-level metrics
 at threshold 0.5: accuracy, precision/recall/F1 for the manipulated class,
@@ -339,21 +413,32 @@ specificity, macro averages, ROC-AUC, PR-AUC and the confusion matrix.
 ```bash
 modal run 07_evaluation/modal_evaluate.py
 modal run 07_evaluation/modal_evaluate_notransformer.py
+modal run 07_evaluation/modal_evaluate_onetoone.py
+modal run 07_evaluation/modal_evaluate_residual_pe.py
 ```
 
-**`evaluation_results.txt`** holds the output of both runs. Headline numbers on
-9,000 test frames (8,104 genuine / 896 manipulated):
+**`evaluation_results.txt`** holds the metrics of all four models on the 9,000 test frames
+(8,104 genuine / 896 manipulated):
 
-| Metric | Full model | No temporal transformer |
-|---|---|---|
-| Accuracy | 0.947 | 0.933 |
-| Precision (fake) | 0.730 | 0.704 |
-| Recall (fake) | 0.742 | 0.571 |
-| F1 (fake) | 0.736 | 0.631 |
-| Specificity | 0.970 | 0.973 |
-| Macro F1 | 0.853 | 0.797 |
-| ROC-AUC | 0.961 | 0.931 |
-| PR-AUC | 0.776 | 0.688 |
+| Metric | No temporal transformer | CA | CA-Res | Same-timestamp |
+|---|---|---|---|---|
+| Accuracy | 0.933 | 0.947 | 0.964 | 0.962 |
+| Precision (fake) | 0.704 | 0.730 | 0.849 | 0.867 |
+| Recall (fake) | 0.571 | 0.742 | 0.776 | 0.729 |
+| F1 (fake) | 0.631 | 0.736 | 0.810 | 0.792 |
+| Specificity | 0.973 | 0.970 | 0.985 | 0.988 |
+| Macro F1 | 0.797 | 0.853 | 0.895 | 0.886 |
+| ROC-AUC | 0.931 | 0.961 | 0.973 | 0.966 |
+| PR-AUC (AP) | 0.688 | 0.776 | 0.874 | 0.869 |
+| Localization AP@0.5 | 0.174 | 0.336 | 0.499 | 0.451 |
+| Localization AP@0.75 | 0.063 | 0.141 | 0.288 | 0.237 |
+
+The CA-Res column and both localization rows were computed from the full-precision outputs
+in `08_attention_analysis/audio_exchange/results/`; the other values come from the
+evaluation scripts, which use mixed precision. The two routes differ by about 0.002 at most.
+The differences between CA-Res and same-timestamp fusion are within the uncertainty of the
+test set (`model_comparison.txt`). With 60 sampled frames per video, a perfect frame
+classifier would reach localization AP 0.984 / 0.801 at these thresholds.
 
 ---
 
@@ -383,8 +468,7 @@ A segment counts as manipulated if it contains at least one manipulated frame.
 
 **`visualize_attention.py`** (local)
 
-Consumes the `.npz` and produces every attention figure and statistic in the
-paper: the class-averaged heatmaps, the violin/box distributions annotated with
+Consumes the `.npz` and produces the descriptive figures and statistics: the class-averaged heatmaps, the violin/box distributions annotated with
 Mann–Whitney *U* p-values and Cohen's *d*, the single-descriptor ROC curves and
 the exemplar panels, plus two tables — `per_segment_metrics.csv` (one row per
 test segment) and `summary_statistics.csv` (per-descriptor means, standard
@@ -399,6 +483,21 @@ python 08_attention_analysis/visualize_attention.py \
     --out  attention_visualizations
 ```
 
+**`audio_exchange/`** — the main experiments of the paper
+
+The descriptors above show *that* attention is more concentrated on manipulated segments
+(video→audio entropy 1.944 vs 1.600), not *why*. Lower entropy must not be read as detected
+audio-visual inconsistency: mismatched genuine audio does not lower it. The scripts in this
+folder test this by exchanging audio between segments, and hold the localization, epoch
+stability, untrained-model and silence analyses. Commands and a map from each result file to
+its finding are in [`audio_exchange/README.md`](08_attention_analysis/audio_exchange/README.md).
+
+```bash
+modal run 08_attention_analysis/audio_exchange/modal_inference_experiments.py
+modal run 08_attention_analysis/audio_exchange/modal_epoch_checks.py
+modal run 08_attention_analysis/audio_exchange/modal_epoch_checks.py --models respe
+```
+
 ---
 
 ## Trained weights
@@ -407,12 +506,15 @@ python 08_attention_analysis/visualize_attention.py \
 
 | File | Model | Loader |
 |---|---|---|
-| `best_model.pth` | Full model | `Model_with_one_to_many_cross_attn` |
-| `best_model_notransformer.pth` | Ablation | `Model_with_no_temporal_transformer` |
+| `best_model.pth` | CA | `Model_with_one_to_many_cross_attn` |
+| `best_model_notransformer.pth` | No temporal transformer | `Model_with_no_temporal_transformer` |
+| `best_model_onetoone.pth` | Same-timestamp fusion | `Model_with_one_to_one_cross_attn` |
+| `best_model_respe.pth` | CA-Res | `Model_with_residual_pe_cross_attn` |
 
-Both are best-validation-loss checkpoints saved by early stopping. Place them on
+All four are best-validation-loss checkpoints saved by early stopping. Place them on
 the `deepfake-checkpoints` volume under these exact names — the evaluation and
-attention scripts look them up by default.
+attention scripts look them up by default. The per-epoch checkpoints used by
+`modal_epoch_checks.py` are not included (about 2 GB); Stage 6 writes them.
 
 ---
 
@@ -434,7 +536,7 @@ in each Modal script's image definition.
 
 ## Reproducibility notes
 
-- **Random seeds were not fixed.** Weight initialisation, dropout and the
+- **Random seeds were not fixed**, except for CA-Res (seed 0). Weight initialisation, dropout and the
   training-loader shuffle are unseeded, and mixed-precision CUDA kernels
   introduce further non-determinism. Re-running training will produce numbers
   close to, but not identical to, those reported. Evaluating the released
@@ -442,12 +544,18 @@ in each Modal script's image definition.
   under mixed precision, so a different GPU may shift a small number of
   borderline frames.
 - **Each configuration was trained once** under a fixed compute budget. Reported
-  values are single-run results, not averages over seeds.
+  values are single-run results, not averages over seeds. The main findings were also
+  checked at each of the 7 training epochs; this shows stability during training, not
+  across seeds.
+- **CA-Res was added after the first three models had been analysed**, to test whether the
+  findings hold for a stronger attention block.
 - **No hyper-parameter search was performed.** The values in Stage 6 follow
   standard practice for the components used.
 - **No data augmentation** is applied anywhere in the pipeline.
-- The per-frame predicted probabilities and ground-truth labels behind the
-  Stage 7 metrics will be released alongside this code upon publication.
+- **Per-frame outputs are included.** `v2_inference_outputs.npz` (CA, no temporal
+  transformer, same-timestamp) and `v2_epoch_checks_respe.npz` (CA-Res), both in
+  `08_attention_analysis/audio_exchange/results/`, hold the logits and labels of all test
+  frames.
 
 ---
 

@@ -1,0 +1,28 @@
+[1] Per-frame statistics, genuine vs fake
+  audio-only  genuine  n=2757 wholly constant=0.0%  constant columns median=53  silent (>=20% of audio at floor)=0.0%  pad level: median +0.35, >0.9 in 2.7%
+  audio-only  fake     n= 363 wholly constant=0.0%  constant columns median=55  silent (>=20% of audio at floor)=1.9%  pad level: median +0.40, >0.9 in 9.1%
+  visual-only genuine  n=2334 wholly constant=0.0%  constant columns median=53  silent (>=20% of audio at floor)=0.1%  pad level: median +0.37, >0.9 in 3.0%
+  visual-only fake     n= 126 wholly constant=0.0%  constant columns median=54  silent (>=20% of audio at floor)=11.9%  pad level: median +0.37, >0.9 in 5.6%
+  both        genuine  n=3013 wholly constant=0.0%  constant columns median=52  silent (>=20% of audio at floor)=0.0%  pad level: median +0.31, >0.9 in 2.3%
+  both        fake     n= 407 wholly constant=0.0%  constant columns median=55  silent (>=20% of audio at floor)=1.2%  pad level: median +0.38, >0.9 in 8.4%
+
+[2] Rule 'fake if >=20% of the real audio is digital silence' (no training)
+  audio-only   precision=0.875 recall=0.019 FPR=0.0004 | videos with such a frame 8/52
+  visual-only  precision=0.882 recall=0.119 FPR=0.0009 | videos with such a frame 16/41
+  both         precision=1.000 recall=0.012 FPR=0.0000 | videos with such a frame 5/57
+
+[3] Model detection of fake frames, with and without the floor cue
+  main     audio-only   recall: cue in segment 0.850 (n=40), no cue 0.616 (n=323); AP on cue-free segments 0.651
+  main     visual-only  recall: cue in segment 0.789 (n=38), no cue 0.591 (n=88); AP on cue-free segments 0.633
+  main     both         recall: cue in segment 0.885 (n=26), no cue 0.858 (n=381); AP on cue-free segments 0.859
+  onetoone audio-only   recall: cue in segment 0.775 (n=40), no cue 0.604 (n=323); AP on cue-free segments 0.794
+  onetoone visual-only  recall: cue in segment 0.789 (n=38), no cue 0.580 (n=88); AP on cue-free segments 0.718
+  onetoone both         recall: cue in segment 0.846 (n=26), no cue 0.850 (n=381); AP on cue-free segments 0.938
+
+[4] V->A entropy by cue
+  genuine, no cue  n=658 H=1.944
+  genuine, cue     n=  0 H=nan
+  fake, no cue     n=212 H=1.599
+  fake, cue        n= 30 H=1.603
+  entropy AUC on cue-free segments: 0.850
+  attention on cue frames 0.463, on other frames of the same segments 0.060
